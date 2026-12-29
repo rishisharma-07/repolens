@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <main class="container">
     <header class="hero">
       <div class="brand-row">
@@ -18,8 +19,10 @@
           width="60"
           height="60"
         >
-        <h1>RepoLens</h1>
-        <span class="tag">Public Repos Only</span>
+        <h1 class="brand-wordmark">
+          <span class="brand-repo">Repo</span><span class="brand-lens">Lens</span>
+        </h1>
+        <span class="tag">PUBLIC<br>REPOS<br>ONLY</span>
       </div>
       <p class="subtitle">
         Ask a question about any public GitHub repository. Every citation is verified

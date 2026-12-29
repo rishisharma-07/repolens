@@ -1,8 +1,4 @@
-<p align="left">
-  <img src="./static/repolens-icon.png" alt="RepoLens logo" width="120" />
-</p>
-
-# RepoLens
+<h1 align="left">RepoLens <img src="./static/repolens-icon.png" alt="RepoLens Logo" width="48" align="right" /></h1>
 
 Ask questions about any public GitHub repository and get answers backed by **line-numbered, verified citations**.
 

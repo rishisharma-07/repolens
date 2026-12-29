@@ -258,4 +258,123 @@
   });
 
   updateCharCount();
+
+  // --- Interactive mouse-repelling dot-grid background ---
+  (function initDotGrid() {
+    const canvas = document.getElementById("bg-canvas");
+    if (!canvas || !canvas.getContext) return;
+
+    const ctx = canvas.getContext("2d");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const DOT_COLOR = "#D8D2EC";
+    const SPACING = 24;
+    const DOT_RADIUS = 1.8;
+    const REPEL_RADIUS = 100;
+    const MAX_PUSH = 18;
+    const LERP = 0.14;
+
+    let width = 0;
+    let height = 0;
+    let dots = [];
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let rafId = null;
+    let resizeTimer = null;
+
+    function buildGrid() {
+      const dpr = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      dots = [];
+      const cols = Math.ceil(width / SPACING) + 1;
+      const rows = Math.ceil(height / SPACING) + 1;
+      for (let r = 0; r < rows; r += 1) {
+        const y = r * SPACING + SPACING * 0.5;
+        for (let c = 0; c < cols; c += 1) {
+          const x = c * SPACING + SPACING * 0.5;
+          dots.push({ ox: x, oy: y, x: x, y: y });
+        }
+      }
+    }
+
+    function drawStatic() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = DOT_COLOR;
+      ctx.beginPath();
+      for (let i = 0; i < dots.length; i += 1) {
+        const d = dots[i];
+        ctx.moveTo(d.ox + DOT_RADIUS, d.oy);
+        ctx.arc(d.ox, d.oy, DOT_RADIUS, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+
+    function stepFrame() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = DOT_COLOR;
+      ctx.beginPath();
+
+      for (let i = 0; i < dots.length; i += 1) {
+        const d = dots[i];
+        const dx = d.ox - pointerX;
+        const dy = d.oy - pointerY;
+        const dist = Math.hypot(dx, dy);
+
+        let targetX = d.ox;
+        let targetY = d.oy;
+        if (dist > 0.001 && dist < REPEL_RADIUS) {
+          const strength = (1 - dist / REPEL_RADIUS) * MAX_PUSH;
+          targetX = d.ox + (dx / dist) * strength;
+          targetY = d.oy + (dy / dist) * strength;
+        }
+
+        d.x += (targetX - d.x) * LERP;
+        d.y += (targetY - d.y) * LERP;
+
+        ctx.moveTo(d.x + DOT_RADIUS, d.y);
+        ctx.arc(d.x, d.y, DOT_RADIUS, 0, Math.PI * 2);
+      }
+
+      ctx.fill();
+      rafId = window.requestAnimationFrame(stepFrame);
+    }
+
+    function startOrStop() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      buildGrid();
+      if (reducedMotionQuery.matches) {
+        drawStatic();
+      } else {
+        rafId = window.requestAnimationFrame(stepFrame);
+      }
+    }
+
+    window.addEventListener("mousemove", function (event) {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+    });
+
+    window.addEventListener("mouseleave", function () {
+      pointerX = -9999;
+      pointerY = -9999;
+    });
+
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(startOrStop, 120);
+    });
+
+    if (typeof reducedMotionQuery.addEventListener === "function") {
+      reducedMotionQuery.addEventListener("change", startOrStop);
+    }
+
+    startOrStop();
+  })();
 })();
