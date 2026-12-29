@@ -153,8 +153,12 @@ def test_serves_index_and_static_assets(client_and_limiter) -> None:
     assert "RepoLens" in index.text
     assert "/static/app.js" in index.text
     assert "/static/style.css" in index.text
-    assert "pallets/itsdangerous" in index.text
-    assert "rishisharma-07/repolens" in index.text
+    assert 'href="https://github.com/"' in index.text
+    assert 'data-repo="https://github.com/rishisharma-07/repolens"' in index.text
+    assert 'data-repo="https://github.com/pallets/itsdangerous"' not in index.text
+    assert "data-question=" not in index.text
+    assert "Real Failure Case" not in index.text
+    assert "pallets/itsdangerous" not in index.text
 
     assert client.get("/static/style.css").status_code == 200
     assert client.get("/static/app.js").status_code == 200

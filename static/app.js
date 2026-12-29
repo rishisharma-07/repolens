@@ -176,10 +176,10 @@
     if (data.dropped_citations_count > 0) {
       const count = data.dropped_citations_count;
       droppedNotice.textContent =
-        count +
-        " citation" +
-        (count === 1 ? " was" : "s were") +
-        " dropped because they could not be verified against fetched lines.";
+        count === 1
+          ? "1 citation was dropped because it could not be verified against fetched lines."
+          : count +
+            " citations were dropped because they could not be verified against fetched lines.";
       droppedNotice.classList.remove("hidden");
     }
 
@@ -205,14 +205,6 @@
     btn.addEventListener("click", function () {
       repoInput.value = btn.getAttribute("data-repo") || "";
       repoInput.focus();
-    });
-  });
-
-  document.querySelectorAll("[data-question]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      questionInput.value = btn.getAttribute("data-question") || "";
-      updateCharCount();
-      questionInput.focus();
     });
   });
 

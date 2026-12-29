@@ -23,23 +23,35 @@
       <form id="ask-form" novalidate>
         <div class="field">
           <label for="repo-url">GitHub Repository URL</label>
-          <input
-            id="repo-url"
-            name="repo_url"
-            type="text"
-            placeholder="https://github.com/owner/repo"
-            autocomplete="off"
-            required
-          >
-          <div class="chip-row" aria-label="Sample repositories">
-            <span class="chip-label">Samples:</span>
-            <button
-              type="button"
-              class="chip"
-              data-repo="https://github.com/pallets/itsdangerous"
+          <div class="input-with-icon">
+            <input
+              id="repo-url"
+              name="repo_url"
+              type="text"
+              placeholder="https://github.com/owner/repo"
+              autocomplete="off"
+              required
             >
-              pallets/itsdangerous
-            </button>
+            <a
+              class="github-link-btn"
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open GitHub in a new tab to search public repositories"
+              title="Open GitHub to find a public repo URL"
+            >
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              </svg>
+              <span class="github-link-label">GitHub</span>
+              <svg class="github-link-arrow" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8.5L8.5 3.5"/>
+                <path d="M4.5 3.5H8.5V7.5"/>
+              </svg>
+            </a>
+          </div>
+          <div class="chip-row" aria-label="Sample repository">
+            <span class="chip-label">Samples:</span>
             <button
               type="button"
               class="chip"
@@ -63,30 +75,6 @@
             placeholder="How are signatures verified, or where is rate limiting implemented?"
             required
           ></textarea>
-          <div class="chip-row" aria-label="Suggested questions">
-            <span class="chip-label">Try asking:</span>
-            <button
-              type="button"
-              class="chip"
-              data-question="How does this project verify data or prevent tampering?"
-            >
-              How does it verify data?
-            </button>
-            <button
-              type="button"
-              class="chip"
-              data-question="What are the main files and what does each one do?"
-            >
-              Explain the main files
-            </button>
-            <button
-              type="button"
-              class="chip"
-              data-question="What limits, safety checks, or error handling are built in?"
-            >
-              Safety checks &amp; limits
-            </button>
-          </div>
         </div>
 
         <div class="actions">
@@ -171,26 +159,6 @@
           <h3>Verify Every Quote</h3>
           <p>Pure Python checks every path, line range, and quote against fetched bytes—dropping anything unverified.</p>
         </div>
-      </div>
-
-      <div class="failure-case-box">
-        <h3>Real Failure Case</h3>
-        <p class="muted">
-          <strong>Failure:</strong> On Turn 2 of live tool calling, the Gemini Developer API
-          returned <code>400 INVALID_ARGUMENT</code> ("Role 'tool' is not supported. Please use a
-          valid role: user, model.") even though all 65 offline mocked tests passed and doc
-          snippets showed <code>role="tool"</code>.
-        </p>
-        <p class="muted">
-          <strong>Fix:</strong> Changed the function-response turn in <code>agent.py</code> from
-          <code>role="tool"</code> to <code>role="user"</code> and updated
-          <code>tests/test_agent.py</code> to assert <code>role == "user"</code>.
-        </p>
-        <p class="muted">
-          <strong>Live verification:</strong> On <code>pallets/itsdangerous @ 672971d</code>,
-          <code>evidence.py</code> kept 1 verified citation
-          (<code>src/itsdangerous/signer.py</code> L15–L29) and dropped 2 unverified citations.
-        </p>
       </div>
     </section>
   </main>
