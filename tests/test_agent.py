@@ -172,7 +172,7 @@ def test_read_files_then_give_answer_preserves_thought_signature() -> None:
     model_msg = second_turn_contents[1]
     assert model_msg.role == "model"
     assert model_msg.parts[0].thought_signature == b"thought-sig-1"
-    assert second_turn_contents[2].role == "tool"
+    assert second_turn_contents[2].role == "user"
 
 
 def test_ask_clarification_stops_immediately() -> None:

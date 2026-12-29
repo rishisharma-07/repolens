@@ -98,7 +98,9 @@ All 65 tests run completely offline (mocked GitHub HTTP transport and fake Gemin
 
 ## Tested Failure Case
 
-TBD — to be added after live testing.
+- **Failure:** On Turn 2 of live tool calling, the Gemini Developer API returned `400 INVALID_ARGUMENT` (`Role 'tool' is not supported. Please use a valid role: user, model.`) even though all 65 offline mocked tests passed and doc snippets showed `role="tool"`.
+- **Fix:** Changed the function-response turn in `agent.py` from `role="tool"` to `role="user"` and updated `tests/test_agent.py` to assert `role == "user"`.
+- **Live verification (`pallets/itsdangerous @ 672971d`):** `POST /api/ask` returned `HTTP 200` with status `answered`; `evidence.py` kept **1 verified citation** (`src/itsdangerous/signer.py` L15–L29) and **dropped 2 unverified citations**.
 
 ## Interview Cheat Sheet
 

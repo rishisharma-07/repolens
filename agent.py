@@ -536,7 +536,8 @@ def run_agent(
                     "remaining_file_budget": max(0, MAX_FILES_READ - len(files_read)),
                 },
             )
-            contents.append(types.Content(role="tool", parts=[fn_resp]))
+            # Gemini Developer API only accepts roles "user" and "model" (not "tool").
+            contents.append(types.Content(role="user", parts=[fn_resp]))
             continue
 
         raise AgentError(f"Model called unknown tool '{name}'.", status_code=502)

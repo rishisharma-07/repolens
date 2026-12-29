@@ -442,6 +442,10 @@ textarea:focus {
   font-size: 0.88rem;
 }
 
+.failure-case-box .muted + .muted {
+  margin-top: 6px;
+}
+
 @media (max-width: 640px) {
   .container {
     padding: 16px 12px 36px;
