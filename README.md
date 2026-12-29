@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="./static/repolens-icon.png" alt="RepoLens logo" width="120" />
+</p>
+
 # RepoLens
 
 Ask questions about any public GitHub repository and get answers backed by **line-numbered, verified citations**.
@@ -46,6 +50,7 @@ JSON response -> Safe DOM UI (textContent only, no raw innerHTML)
 - `static/index.html` — Single-page HTML UI with zero inline scripts or styles.
 - `static/style.css` — Responsive styles loaded from `'self'`.
 - `static/app.js` — Client logic rendering all dynamic data safely via `textContent`.
+- `static/repolens-icon.png` — RepoLens logo and favicon.
 - `tests/` — Offline pytest suite (`test_github_client.py`, `test_evidence.py`, `test_agent.py`, `test_app.py`).
 - `requirements.txt` — Python dependencies.
 - `.env.example` — Template environment variables.
