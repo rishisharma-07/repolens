@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoLens — Cited Q&amp;A for Public GitHub Repos</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="brand-row">
+        <h1>RepoLens</h1>
+        <span class="tag">Public Repos Only</span>
+      </div>
+      <p class="subtitle">
+        Ask a question about any public GitHub repository. Every citation is verified
+        against the exact file lines fetched from GitHub.
+      </p>
+    </header>
+
+    <section class="card" aria-label="Ask a question">
+      <form id="ask-form" novalidate>
+        <div class="field">
+          <label for="repo-url">GitHub Repository URL</label>
+          <input
+            id="repo-url"
+            name="repo_url"
+            type="text"
+            placeholder="https://github.com/owner/repo"
+            autocomplete="off"
+            required
+          >
+          <div class="chip-row" aria-label="Sample repositories">
+            <span class="chip-label">Samples:</span>
+            <button
+              type="button"
+              class="chip"
+              data-repo="https://github.com/pallets/itsdangerous"
+            >
+              pallets/itsdangerous
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-repo="https://github.com/rishisharma-07/repolens"
+            >
+              rishisharma-07/repolens
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="question">Your Question</label>
+            <span id="char-count" class="char-count">0 / 500</span>
+          </div>
+          <textarea
+            id="question"
+            name="question"
+            rows="3"
+            maxlength="500"
+            placeholder="How are signatures verified, or where is rate limiting implemented?"
+            required
+          ></textarea>
+          <div class="chip-row" aria-label="Suggested questions">
+            <span class="chip-label">Try asking:</span>
+            <button
+              type="button"
+              class="chip"
+              data-question="How does this project verify data or prevent tampering?"
+            >
+              How does it verify data?
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-question="What are the main files and what does each one do?"
+            >
+              Explain the main files
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-question="What limits, safety checks, or error handling are built in?"
+            >
+              Safety checks &amp; limits
+            </button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="submit-btn" type="submit" class="primary-btn">Ask RepoLens</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="loading-panel" class="card status-panel hidden" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <p class="loading-title">Inspecting repository files…</p>
+        <p class="loading-note">
+          On the free server tier, the first request may take up to a minute to wake up.
+        </p>
+      </div>
+    </section>
+
+    <section id="error-panel" class="card error-panel hidden" role="alert">
+      <strong>Request failed:</strong> <span id="error-message"></span>
+    </section>
+
+    <section id="result-panel" class="results hidden" aria-live="polite">
+      <div class="card">
+        <div class="result-header">
+          <span id="status-badge" class="badge"></span>
+          <a
+            id="repo-commit-link"
+            class="commit-pill"
+            target="_blank"
+            rel="noopener noreferrer"
+          ></a>
+        </div>
+
+        <div id="dropped-notice" class="notice hidden"></div>
+
+        <div id="clarification-box" class="clarification-box hidden">
+          <h2>Clarification Needed</h2>
+          <p id="clarification-text"></p>
+        </div>
+
+        <div id="answer-box" class="answer-box hidden">
+          <h2>Answer</h2>
+          <p id="answer-text" class="answer-text"></p>
+          <p id="missing-context-text" class="missing-context hidden"></p>
+        </div>
+      </div>
+
+      <div id="citations-section" class="card hidden">
+        <h2>Verified Citations</h2>
+        <div id="citations-list" class="citations-list"></div>
+      </div>
+
+      <div class="card">
+        <details open>
+          <summary class="trace-summary">Agent Decisions &amp; Files Read</summary>
+          <div class="trace-body">
+            <h3>Files Read (and Why)</h3>
+            <ul id="files-read-list" class="trace-list"></ul>
+            <h3>Decision Trace</h3>
+            <ol id="decisions-list" class="trace-list"></ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card how-it-works">
+      <h2>How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <h3>Load Tree Once</h3>
+          <p>Fetches the public repo file tree, skips secrets &amp; files over 60 KB, and caps at 300 paths.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <h3>Bounded Tool Loop</h3>
+          <p>Gemini picks files to read in at most 2 rounds (5 files max), then must return a structured answer.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <h3>Verify Every Quote</h3>
+          <p>Pure Python checks every path, line range, and quote against fetched bytes—dropping anything unverified.</p>
+        </div>
+      </div>
+
+      <div class="failure-case-box">
+        <h3>Real Failure Case</h3>
+        <p id="failure-case-placeholder" class="muted">
+          <!-- Intentionally left empty until populated from a real test run. -->
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
